@@ -64,7 +64,7 @@ test.describe('hero', () => {
       await waitForI18n(page);
       await expect(page.locator('#hero a[href="#projects"]')).toBeVisible();
       await expect(page.locator('#hero a.hero-cv-link')).toBeVisible();
-      await expect(page.locator('#hero .hero-desc')).toContainText(lang === 'en' ? 'open to relocation' : 'ouvert à la relocalisation');
+      await expect(page.locator('#hero .hero-avail-sub')).toContainText(lang === 'en' ? 'open to relocation' : 'ouvert à la relocalisation');
       await page.click('#hero a[href="#projects"]');
       await expect(page.locator('#projects')).toBeInViewport();
     });
