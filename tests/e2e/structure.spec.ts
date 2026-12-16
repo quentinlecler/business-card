@@ -1,15 +1,31 @@
 import { test, expect } from './fixtures';
 import { waitForI18n } from './helpers';
 
-// The page is read by recruiters: who he is first, then the proof (public work), then the detail.
-const ORDER = ['about', 'projects', 'experience', 'stack', 'education', 'contact'];
+// The page is read by recruiters: who he is (hero), then proof (figures, letter, case studies), then the detail.
+const ORDER = ['projects', 'experience', 'stack', 'contact'];
 
-test('sections and nav follow the same order, numbered 00 to 05', async ({ page }) => {
+test('sections and nav follow the same order, numbered 01 to 04', async ({ page }) => {
   await page.goto('/?lang=en');
   await waitForI18n(page);
   expect(await page.$$eval('section[id]:not(#hero)', (s) => s.map((e) => e.id))).toEqual(ORDER);
   expect(await page.$$eval('.nav-links > li > a', (a) => a.map((e) => e.getAttribute('href')!.slice(1)))).toEqual(ORDER.slice(0, -1));
-  expect((await page.locator('.section-label').allTextContents()).map((t) => t.slice(0, 2))).toEqual(['00', '01', '02', '03', '04', '05']);
+  expect((await page.locator('.section-label').allTextContents()).map((t) => t.slice(0, 2))).toEqual(['01', '02', '03', '04']);
+});
+
+test('proof comes before description: figures, then the letter, then the three case studies (CLIP first)', async ({ page }) => {
+  await page.goto('/?lang=en');
+  await waitForI18n(page);
+  const order = await page.$$eval('.stats-strip, .letter, .case, .work-card.mini, .cta, #experience', (e) => e.map((x) => x.id || x.className.split(' ')[0]));
+  expect(order).toEqual(['stats-strip', 'letter', 'case-clip', 'case-simsy', 'case-doctipro', 'edu-card', 'edu-card', 'edu-card', 'cta', 'experience']);
+  await expect(page.locator('.cta a[href="#contact"]')).toHaveCount(1);
+});
+
+test('languages, nationalities and education stay on the page', async ({ page }) => {
+  await page.goto('/?lang=en');
+  await waitForI18n(page);
+  const block = page.locator('#experience');
+  for (const text of ['French', 'Native', 'English', 'Fluent · C1', 'Belgian and Luxembourg national']) await expect(block.getByText(text, { exact: true })).toHaveCount(1);
+  await expect(page.locator('#education .edu-card')).toHaveCount(3);
 });
 
 test('jobs start closed with a one-line summary, which gives way to the details when opened', async ({ page }) => {

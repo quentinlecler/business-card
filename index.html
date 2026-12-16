@@ -91,7 +91,7 @@ body{background:var(--bg);color:var(--fg-1);font-family:'DM Sans',system-ui,sans
 /* ── Design tokens: dark (default) and light ── */
 :root{
   --bg:#050610;--bg-alt:rgba(10,11,30,0.66);--bg-surface:#0C0E22;--border:#1D2040;--border-hover:#2B2F59;
-  --fg-1:#ECEDFB;--fg-2:#A2A6CF;--fg-3:#8489B8;--accent:#B9A3FF;--accent-solid:#7C4DFF;--violet:#8B5CFF;
+  --fg-1:#ECEDFB;--fg-2:#A2A6CF;--fg-3:#A6ABD3;--accent:#B9A3FF;--accent-solid:#7C4DFF;--violet:#8B5CFF;
   --mono:'JetBrains Mono',monospace;--display:'Instrument Sans',system-ui,sans-serif;
   --ease:cubic-bezier(0.16,1,0.3,1);--ease-em:cubic-bezier(.2,.8,.2,1);
   --gutter:clamp(20px,4vw,48px);
@@ -104,11 +104,11 @@ body{background:var(--bg);color:var(--fg-1);font-family:'DM Sans',system-ui,sans
   --outline:rgba(185,163,255,0.42);
   --nav-bg:linear-gradient(rgba(10,11,28,0.64),rgba(8,9,24,0.74));--nav-line:rgba(255,255,255,0.09);
   --name-2:linear-gradient(105deg,#9D7BFF 0%,#C7B0FF 45%,#EFEAFF 100%);
-  --wm-1:#8B5CFF;--wm-2:#B9A3FF;--wm-3:#ECEDFB;--wm-fill:#0D0C22;--wm-fill-hover:#1C1442;
+  --wire:rgba(185,163,255,0.5);--wm-1:#8B5CFF;--wm-2:#B9A3FF;--wm-3:#ECEDFB;--wm-fill:#0D0C22;--wm-fill-hover:#1C1442;
 }
 body.light{
   --bg:#ECEDF7;--bg-alt:rgba(255,255,255,0.55);--bg-surface:#F5F6FB;--border:#D4D8EE;--border-hover:#9BA3D0;
-  --fg-1:#0D0F1A;--fg-2:#353A66;--fg-3:#565B85;--accent:#5B2BD9;--accent-solid:#5B2BD9;--violet:#6A3AE8;
+  --fg-1:#0D0F1A;--fg-2:#353A66;--fg-3:#41466E;--accent:#5B2BD9;--accent-solid:#5B2BD9;--violet:#6A3AE8;
   --card-bg:rgba(255,255,255,0.82);
   --card-shadow:inset 0 1px 0 #fff,0 26px 56px -38px rgba(60,40,140,0.45);
   --rim:linear-gradient(140deg,rgba(106,58,232,0.34),rgba(106,58,232,0.12) 40%,rgba(106,58,232,0.30));
@@ -118,7 +118,7 @@ body.light{
   --outline:rgba(91,43,217,0.45);
   --nav-bg:linear-gradient(rgba(255,255,255,0.80),rgba(247,247,253,0.84));--nav-line:rgba(91,43,217,0.14);
   --name-2:linear-gradient(105deg,#4A1FC4 0%,#6A3AE8 50%,#8B5CFF 100%);
-  --wm-1:#4A1FC4;--wm-2:#6A3AE8;--wm-3:#9B6BFF;--wm-fill:#E4E2F6;--wm-fill-hover:#D6CCFB;
+  --wire:#9BA3D0;--wm-1:#4A1FC4;--wm-2:#6A3AE8;--wm-3:#9B6BFF;--wm-fill:#E4E2F6;--wm-fill-hover:#D6CCFB;
   color:var(--fg-1);background:var(--bg);
 }
 
@@ -181,15 +181,13 @@ nav{padding-left:18px}
 /* ── Sections: alternating backgrounds, per-section halos, fading hairlines ── */
 section{position:relative;z-index:1;padding:clamp(80px,10vw,140px) 0}
 section:not(#hero):not(.stats-strip)::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--border-hover) 18%,var(--border-hover) 82%,transparent)}
-#about{background:radial-gradient(46% 70% at 8% 30%,var(--halo),transparent 70%),var(--bg-alt)}
 #stack{background:radial-gradient(48% 45% at 92% 18%,var(--halo),transparent 70%),radial-gradient(38% 40% at 0% 90%,var(--halo),transparent 70%)}
 #experience{background:radial-gradient(50% 30% at 0% 12%,var(--halo),transparent 70%),radial-gradient(40% 25% at 100% 70%,var(--halo),transparent 70%),var(--bg-alt)}
 #projects{background:radial-gradient(48% 30% at 100% 6%,var(--halo),transparent 70%),radial-gradient(48% 30% at 0% 75%,var(--halo),transparent 70%)}
-#education{background:radial-gradient(55% 80% at 50% 110%,var(--halo),transparent 70%),var(--bg-alt)}
 #contact{background:radial-gradient(60% 50% at 50% 0%,var(--halo),transparent 70%);padding-bottom:clamp(40px,5vw,64px)}
 
 /* ── Kickers and titles ── */
-.section-label{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;color:var(--fg-3);margin-bottom:22px}
+.section-label{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--fg-3);margin-bottom:22px}
 .section-label::before{content:'';width:7px;height:7px;flex-shrink:0;border-radius:1px;background:var(--violet);box-shadow:0 0 12px 2px rgba(139,92,255,0.75)}
 .section-title{font-family:var(--display);font-size:clamp(2.2rem,6.4vw,5rem);font-weight:700;letter-spacing:-0.045em;line-height:1.02;color:var(--fg-1);margin-bottom:clamp(36px,5vw,64px);text-wrap:balance;overflow-wrap:break-word}
 .section-title::after{content:'.';color:var(--violet)}
@@ -199,7 +197,7 @@ section:not(#hero):not(.stats-strip)::before{content:'';position:absolute;top:0;
 .reveals-on .reveal.visible{opacity:1;transform:none}
 
 /* ── Hero ── */
-#hero{display:flex;align-items:center;min-height:min(calc(100svh - 112px),940px);padding:112px 0 48px;overflow:hidden}
+#hero{display:flex;align-items:center;min-height:min(calc(100svh - 168px),900px);padding:104px 0 32px;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:32px;align-items:center;width:100%}
 .hero-visual{position:absolute;inset:0;pointer-events:none;background:radial-gradient(38% 46% at 72% 48%,rgba(124,77,255,0.34),transparent 70%),radial-gradient(26% 30% at 84% 78%,rgba(185,163,255,0.16),transparent 70%),radial-gradient(40% 50% at 4% 20%,rgba(76,70,200,0.18),transparent 70%)}
 .hero-visual::before,.hero-visual::after{content:'';position:absolute;left:36%;right:-10%;height:3px;border-radius:50%;background:linear-gradient(90deg,transparent,rgba(185,163,255,0.55) 45%,transparent);filter:blur(5px);transform:rotate(11deg);opacity:0.55}
@@ -275,17 +273,9 @@ body.light .holo-edge{box-shadow:0 0 26px rgba(139,92,255,0.45),0 46px 70px -28p
 /* ── Stats: hairline columns right under the hero ── */
 .stats-strip{padding:0;background:linear-gradient(180deg,rgba(139,92,255,0.02),rgba(139,92,255,0.07));border-block:1px solid var(--border)}
 body.light .stats-strip{background:linear-gradient(180deg,rgba(255,255,255,0.45),rgba(255,255,255,0.8))}
-.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.stat{min-width:0;padding:26px 28px 28px;border-left:1px solid var(--border);transition:background 0.3s}
-.stat:last-child{border-right:1px solid var(--border)}
-.stat:hover{background:radial-gradient(70% 100% at 50% 100%,var(--spot),transparent)}
-.stat-num{font-family:var(--display);font-size:clamp(30px,3.6vw,48px);font-weight:700;letter-spacing:-0.035em;line-height:1.1;color:var(--fg-1);white-space:nowrap}
-.stat:nth-child(3) .stat-num{color:var(--accent)}
-.stat-label{font-family:var(--mono);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--fg-3);margin-top:6px;line-height:1.7}
 
 /* ── About: editorial two columns ── */
 .about-langs-row{display:flex;align-items:center;gap:14px;margin-top:40px;padding-top:28px;border-top:1px solid var(--border);flex-wrap:wrap}
-.about-langs-title{font-family:var(--mono);font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--fg-3)}
 .about-lang{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--border);border-radius:999px;background:var(--card-bg);font-size:13px;transition:border-color 0.2s}
 .about-lang:hover{border-color:var(--border-hover)}
 .about-lang span{color:var(--fg-2);font-weight:500}
@@ -303,32 +293,26 @@ body.light .stats-strip{background:linear-gradient(180deg,rgba(255,255,255,0.45)
 :where(.contact-form,.contact-info-card)>*{position:relative;z-index:1}
 
 /* ── Stack: bento ── */
-.bento-card{overflow:hidden;padding:28px 26px 30px;background:radial-gradient(90% 80% at 0% 0%,color-mix(in srgb,var(--tint) 13%,transparent),transparent 70%),var(--card-bg);transition:transform 0.4s var(--ease),box-shadow 0.4s}
 .bento-card::before{background:radial-gradient(380px circle at var(--hx,50%) var(--hy,0%),color-mix(in srgb,var(--tint) 26%,transparent),transparent 70%)}
-.bento-card:hover{transform:translateY(-5px);box-shadow:var(--card-shadow),0 24px 50px -26px color-mix(in srgb,var(--tint) 55%,transparent)}
-body.light .bento-card{background:radial-gradient(90% 80% at 0% 0%,color-mix(in srgb,var(--tint) 16%,transparent),transparent 70%),var(--card-bg)}
 @property --angle{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes spinAngle{to{--angle:360deg}}
 .bento-grid>.bento-card:first-child::after{background:conic-gradient(from var(--angle),transparent 0 55%,#8B5CFF 72%,#E4DAFF 86%,transparent 98%),var(--rim);animation:spinAngle 7s linear infinite}
 body.light .bento-grid>.bento-card:first-child::after{background:conic-gradient(from var(--angle),transparent 0 55%,#6A3AE8 74%,#A78BFA 88%,transparent 98%),var(--rim)}
-.bento-icon{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--tint) 18%,transparent);border:1px solid color-mix(in srgb,var(--tint) 30%,transparent);color:var(--tint)}
 body.light .bento-icon{color:color-mix(in srgb,var(--tint) 70%,#0D0F1A)}
 .bento-icon svg{width:20px;height:20px}
-.bento-title{position:relative;z-index:1;font-family:var(--display);font-size:21px;font-weight:600;letter-spacing:-0.02em;color:var(--fg-1);margin-bottom:10px}
-.bento-desc{position:relative;z-index:1;font-size:13.5px;color:var(--fg-2);line-height:1.75}
 
 /* ── Experience: timeline with glowing nodes and a travelling light ── */
-.exp-list{position:relative;display:flex;flex-direction:column;gap:22px}
+.exp-list{position:relative;display:flex;flex-direction:column;gap:14px}
 .spine i{position:absolute;top:0;left:0;width:3px;height:22%;border-radius:3px;background:linear-gradient(transparent,var(--accent) 60%,#fff 88%,transparent);opacity:0;animation:spineFlow 8s cubic-bezier(.4,0,.2,1) infinite}
 @keyframes spineFlow{0%{opacity:0;transform:translateY(-110%)}8%{opacity:1}68%{opacity:1;transform:translateY(470%)}76%,100%{opacity:0;transform:translateY(470%)}}
 .exp-card{overflow:hidden;border-radius:18px;transition:box-shadow 0.3s,transform 0.3s var(--ease-em)}
 .exp-card:hover{transform:translateY(-2px)}
 .exp-card.open{box-shadow:var(--card-shadow),0 0 60px -30px rgba(139,92,255,0.7)}
 .exp-header,.exp-body{position:relative;z-index:1}
-.exp-header{display:grid;grid-template-columns:1fr auto;align-items:start;gap:12px;padding:24px 28px;cursor:pointer;user-select:none}
-.exp-date{font-family:var(--mono);font-size:10.5px;letter-spacing:0.06em;color:var(--fg-3);text-align:right;margin-top:2px;white-space:nowrap}
+.exp-header{display:grid;grid-template-columns:1fr auto;align-items:start;gap:12px;padding:18px 24px;cursor:pointer;user-select:none}
+.exp-date{font-family:var(--mono);font-size:12px;letter-spacing:0.06em;color:var(--fg-3);text-align:right;margin-top:2px;white-space:nowrap}
 .exp-company{font-family:var(--display);font-size:21px;font-weight:600;letter-spacing:-0.02em;color:var(--fg-1);margin-bottom:2px}
-.exp-role{font-size:13px;color:var(--fg-3)}
+.exp-role{font-size:13.5px;color:var(--fg-3)}
 .exp-toggle{font-size:20px;color:var(--fg-3);background:none;border:none;cursor:pointer;padding:0;line-height:1;transition:color 0.2s,transform 0.3s var(--ease);margin-top:4px}
 .exp-card.open .exp-toggle{transform:rotate(45deg);color:var(--accent)}
 .exp-body{max-height:0;overflow:hidden;transition:max-height 0.4s var(--ease),padding 0.3s ease;border-top:1px solid transparent}
@@ -341,21 +325,15 @@ body.light .bento-icon{color:color-mix(in srgb,var(--tint) 70%,#0D0F1A)}
 
 /* ── Public work ── */
 .work-intro{font-size:clamp(15px,1.4vw,18px);color:var(--fg-2);max-width:640px;margin:calc(clamp(36px,5vw,64px) * -0.5) 0 clamp(32px,4vw,48px);line-height:1.7}
-.work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .edu-card{overflow:hidden;padding:28px 26px;transition:transform 0.4s var(--ease),box-shadow 0.4s}
 .edu-card:hover{transform:translateY(-5px);box-shadow:var(--card-shadow),0 24px 50px -28px rgba(139,92,255,0.6)}
 .edu-card>*{position:relative;z-index:1}
-.edu-type{font-family:var(--mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.edu-type{font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
 .edu-title{font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-0.015em;color:var(--fg-1);margin-bottom:8px;line-height:1.3}
 .edu-school{font-size:13px;color:var(--fg-2);margin-bottom:14px}
-.edu-dates{font-family:var(--mono);font-size:10.5px;color:var(--fg-3)}
-.work-card{display:flex;flex-direction:column;padding:32px 30px 28px}
-.work-tags{margin-bottom:18px}
+.edu-dates{font-family:var(--mono);font-size:12px;color:var(--fg-3)}
 .work-card a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;overflow-wrap:anywhere}
 .work-card a:hover{border-bottom-color:var(--accent)}
-@media (max-width:900px){
-.work-grid{grid-template-columns:minmax(0,1fr)}
-}
 
 /* ── Contact: the closing call ── */
 #contact .section-label{justify-content:center}
@@ -365,7 +343,7 @@ body.light .bento-icon{color:color-mix(in srgb,var(--tint) 70%,#0D0F1A)}
 .contact-form{display:flex;flex-direction:column;gap:18px;padding:32px}
 .form-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .form-field{display:flex;flex-direction:column;gap:7px;min-width:0}
-.form-field label{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--fg-3)}
+.form-field label{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--fg-3)}
 .form-field input:not([type=radio]):not([type=checkbox]),.form-field textarea{width:100%;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--fg-1);background:var(--bg-surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;transition:border-color 0.2s,box-shadow 0.2s;font-feature-settings:normal}
 body.light .form-field input,body.light .form-field textarea{background:#fff}
 .form-field input:focus,.form-field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(139,92,255,0.22)}
@@ -392,7 +370,7 @@ body.light .contact-link{background:#fff}
 .contact-link-malt:hover{border-color:#FC5656 !important;background:rgba(252,86,86,0.06) !important}
 .contact-link-malt:hover .arrow{color:#FC5656 !important}
 body.light .contact-link-malt .contact-link-lbl,body.light .contact-link-malt .arrow{color:#C62F2F !important}
-.contact-link-lbl{font-family:var(--mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--fg-3);margin-bottom:2px}
+.contact-link-lbl{font-family:var(--mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--fg-3);margin-bottom:2px}
 .contact-link-val{min-width:0;overflow-wrap:anywhere;font-size:13px;font-weight:500;color:var(--fg-1)}
 .contact-link .arrow{flex-shrink:0}
 .arrow{color:var(--fg-3);transition:color 0.2s,transform 0.2s}
@@ -445,7 +423,7 @@ body.light .footer-icon img{opacity:0.9}
 .hero-availability{display:flex;gap:12px;align-items:flex-start;margin-bottom:30px}
 .hero-availability .avail-dot{margin-top:8px}
 .hero-avail-main{font-family:var(--display);font-size:17px;font-weight:700;color:var(--fg-1);line-height:1.45}
-.hero-avail-sub{font-size:13.5px;color:var(--fg-3);line-height:1.5}
+.hero-avail-sub{font-size:14px;color:var(--fg-2);line-height:1.5}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 .hero-cv-link{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;color:var(--fg-1);background:rgba(185,163,255,0.05);border:1px solid var(--border-hover);border-radius:999px;padding:16px 24px;transition:border-color 0.2s,background 0.2s,transform 0.3s var(--ease)}
 .hero-cv-link:hover{border-color:var(--accent);background:rgba(185,163,255,0.12);transform:translateY(-2px)}
@@ -455,40 +433,15 @@ body.light .footer-icon img{opacity:0.9}
 .holo-stage{padding:8px 0 70px}
 
 /* ── About: lead + three scannable blocks ── */
-.about-lead-text{font-family:var(--display);font-size:clamp(24px,3.2vw,40px);font-weight:600;letter-spacing:-0.025em;line-height:1.25;color:var(--fg-1);max-width:860px;margin-bottom:40px;text-wrap:balance}
-.about-blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.about-block{border-top:1px solid var(--border-hover);padding-top:20px;position:relative}
-.about-block::before{content:'';position:absolute;top:-1px;left:0;width:56px;height:2px;background:var(--violet);box-shadow:0 0 14px rgba(139,92,255,0.9)}
-.about-block h3{font-family:var(--display);font-size:19px;font-weight:600;letter-spacing:-0.015em;line-height:1.3;color:var(--fg-1);margin-bottom:8px}
-.about-block p{font-size:14.5px;color:var(--fg-2);line-height:1.7}
 
 /* ── Public work: letter, then cards ── */
-.letter{margin:0 0 18px;padding:34px 36px 28px;border-radius:20px;background:linear-gradient(135deg,var(--spot),transparent 70%),var(--card-bg);box-shadow:var(--card-shadow);border:1px solid var(--border-hover)}
-.letter-quotes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px}
-.work-quote{border-left:2px solid var(--violet);padding-left:22px}
-.work-quote p{font-family:var(--display);font-size:clamp(18px,1.9vw,23px);line-height:1.5;letter-spacing:-0.01em;color:var(--fg-1)}
-.work-quote-src{font-family:var(--mono);font-size:11px;color:var(--fg-3);margin-top:22px}
-.work-card{padding:30px 30px 26px}
-.work-card .edu-title{font-size:26px;letter-spacing:-0.03em;margin-bottom:10px}
-.work-desc{font-size:14px;color:var(--fg-2);line-height:1.65;margin:0 0 18px}
-.work-more{margin:-8px 0 18px;font-size:13px;color:var(--fg-2);line-height:1.65}
-.work-more summary{cursor:pointer;font-family:var(--mono);font-size:11px;color:var(--accent)}
-.work-more p{margin-top:8px}
-.work-contrib{margin:0 0 20px;padding:16px 18px;border-radius:0 14px 14px 0;border-left:3px solid var(--violet);background:linear-gradient(90deg,var(--spot),rgba(139,92,255,0.04))}
-.work-label{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
-.work-part{font-size:15px;color:var(--fg-1);line-height:1.65}
-.work-tags{margin-bottom:18px}
-.work-links,.work-seen{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--mono);font-size:12px}
-.work-links{margin-top:auto;padding-top:16px;border-top:1px solid var(--border)}
-.work-seen{margin-top:10px;color:var(--fg-3)}
 
 /* ── Experience: compact timeline, closed by default ── */
 .tl-item{display:grid;grid-template-columns:40px minmax(0,1fr)}
-.tl-item::before{content:'';grid-column:1;grid-row:1;justify-self:start;align-self:start;position:relative;z-index:2;width:13px;height:13px;margin-top:32px;border-radius:50%;background:var(--bg);border:2px solid var(--violet);box-shadow:0 0 10px rgba(139,92,255,0.55);transition:background 0.4s,box-shadow 0.4s}
+.tl-item::before{content:'';grid-column:1;grid-row:1;justify-self:start;align-self:start;position:relative;z-index:2;width:13px;height:13px;margin-top:26px;border-radius:50%;background:var(--bg);border:2px solid var(--violet);box-shadow:0 0 10px rgba(139,92,255,0.55);transition:background 0.4s,box-shadow 0.4s}
 .tl-item:hover::before,.tl-item:has(.exp-card.open)::before{background:var(--accent);box-shadow:0 0 0 6px rgba(139,92,255,0.16),0 0 24px 5px rgba(139,92,255,0.65)}
-.tl-item>.exp-card{grid-column:2;grid-row:1;min-width:0}
 .spine{position:absolute;top:0;bottom:0;left:5px;width:3px;overflow:hidden;background:linear-gradient(transparent,var(--border-hover) 4%,var(--border-hover) 94%,transparent) center/1px 100% no-repeat}
-.exp-summary{font-size:14.5px;color:var(--fg-1);line-height:1.55;margin-top:10px}
+.exp-summary{font-size:14.5px;color:var(--fg-1);line-height:1.55;margin-top:6px}
 .exp-card.open .exp-summary{display:none}
 .exp-themes{display:flex;flex-direction:column;gap:20px;margin-bottom:20px}
 .exp-theme{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 20px}
@@ -497,24 +450,134 @@ body.light .footer-icon img{opacity:0.9}
 .exp-theme .exp-bullets{margin-bottom:0}
 
 /* ── Stack: six equal cards ── */
-.bento-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.bento-top{position:relative;z-index:1;display:flex;margin-bottom:18px}
 
 /* ── Education: one row per entry ── */
-.edu-grid{display:flex;flex-direction:column;gap:12px}
-#education .edu-card{display:grid;grid-template-columns:150px minmax(0,1fr) auto;grid-template-areas:"dates title type" "dates school type";column-gap:24px;align-items:center;padding:20px 28px}
-#education .edu-dates{grid-area:dates;font-size:12px}
-#education .edu-title{grid-area:title;font-size:18px;margin-bottom:2px}
-#education .edu-school{grid-area:school;margin:0}
-#education .edu-type{grid-area:type;margin:0;border:1px solid var(--border-hover);border-radius:999px;padding:6px 14px}
+
+/* ── Figures band ── */
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stat{min-width:0;padding:24px 26px 26px;border-left:1px solid var(--border)}
+.stat:last-child{border-right:1px solid var(--border)}
+.stat-num{font-family:var(--display);font-size:clamp(40px,4.8vw,64px);font-weight:700;letter-spacing:-0.045em;line-height:1;white-space:nowrap;width:fit-content;background:var(--name-2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:0.04em}
+.stat-label{font-size:14.5px;font-weight:500;color:var(--fg-2);margin-top:10px;line-height:1.45}
+
+/* ── Proof: the Anysoft letter ── */
+section.proof{padding:clamp(48px,6vw,80px) 0 0}
+section.proof::before{display:none}
+.letter{position:relative;padding:36px 40px 30px;border-radius:24px;background:linear-gradient(135deg,var(--spot),transparent 65%),var(--card-bg);box-shadow:var(--card-shadow);border:1px solid var(--border-hover)}
+.letter-context{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:0.04em;line-height:1.6;color:var(--accent);border:1px solid var(--border-hover);border-radius:14px;padding:6px 14px;margin-bottom:26px}
+.letter-quotes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:44px}
+.work-quote{border-left:3px solid var(--violet);padding-left:22px}
+.work-quote p{font-family:var(--display);font-size:clamp(19px,2.1vw,27px);line-height:1.42;letter-spacing:-0.015em;color:var(--fg-1)}
+.letter-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-top:26px;padding-top:18px;border-top:1px solid var(--border)}
+.work-quote-src{font-family:var(--mono);font-size:12px;color:var(--fg-3)}
+.letter-link{font-family:var(--mono);font-size:12.5px;color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+.letter-link:hover{border-bottom-color:var(--accent)}
+
+/* ── Case studies: one per row, text + wiring diagram ── */
+.case-list{display:flex;flex-direction:column;gap:28px}
+.work-card{display:flex;flex-direction:column;padding:26px 24px 22px}
+.work-card .edu-title{font-size:21px;letter-spacing:-0.025em;margin-bottom:10px}
+.edu-card.case{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);padding:0;border-radius:26px;scroll-margin-top:12px}
+.edu-card.case:hover{transform:none}
+.case-text{display:flex;flex-direction:column;min-width:0;padding:40px 40px 32px}
+.case-visual{display:flex;flex-direction:column;justify-content:center;gap:22px;min-width:0;padding:32px 30px;background:radial-gradient(80% 60% at 50% 30%,var(--spot),transparent 75%),rgba(139,92,255,0.045);border-left:1px solid var(--border)}
+.case:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+.case:nth-child(even) .case-text{grid-column:2;grid-row:1}
+.case:nth-child(even) .case-visual{grid-column:1;grid-row:1;border-left:none;border-right:1px solid var(--border)}
+.case .edu-type{margin-bottom:8px}
+.case .edu-title{font-size:clamp(34px,4vw,52px);letter-spacing:-0.04em;line-height:1.05;margin-bottom:12px}
+.work-desc{font-size:14px;color:var(--fg-2);line-height:1.65;margin:0 0 18px}
+.case .work-desc{font-size:16px;margin-bottom:26px}
+.case-step{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--border)}
+.work-label{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);line-height:1.9}
+.case-start{font-size:15px;color:var(--fg-2);line-height:1.6}
+ul.work-part{list-style:none;display:flex;flex-direction:column;gap:9px}
+ul.work-part li{position:relative;padding-left:18px;font-size:15px;color:var(--fg-1);line-height:1.55}
+ul.work-part li::before{content:'';position:absolute;left:1px;top:0.58em;width:6px;height:6px;border-radius:1px;transform:rotate(45deg);background:var(--violet)}
+.case-result{margin:4px 0 22px;padding:18px 20px;border-radius:16px;border:1px solid var(--rim-hot);background:linear-gradient(120deg,rgba(139,92,255,0.22),rgba(139,92,255,0.06));box-shadow:0 0 34px -16px rgba(139,92,255,0.9)}
+body.light .case-result{border-color:var(--border-hover)}
+.case-result p{font-family:var(--display);font-size:clamp(19px,1.9vw,24px);font-weight:700;letter-spacing:-0.02em;line-height:1.35;color:var(--fg-1)}
+.work-tags{margin-bottom:18px}
+.work-links,.work-seen{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--mono);font-size:12.5px}
+.work-links{margin-top:auto;padding-top:16px;border-top:1px solid var(--border)}
+.work-seen{margin-top:10px;color:var(--fg-3)}
+.case-product{font-size:13px;color:var(--fg-3);line-height:1.65;padding-top:18px;border-top:1px dashed var(--border-hover)}
+
+/* ── Wiring diagrams (only facts from the text) ── */
+.flow{display:flex;flex-direction:column;min-width:0}
+.flow-title{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--fg-3);text-align:center;margin-bottom:18px}
+.flow-node{min-width:0;text-align:center;padding:13px 14px;border-radius:14px;border:1px solid var(--border-hover);background:var(--bg-surface);overflow-wrap:break-word}
+body.light .flow-node{background:#fff}
+.flow-node strong{display:block;font-family:var(--display);font-size:16px;font-weight:600;letter-spacing:-0.01em;line-height:1.3;color:var(--fg-1)}
+.flow-node small{display:block;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--fg-3);margin-top:3px}
+.flow-core{border-color:var(--violet);background:linear-gradient(180deg,rgba(139,92,255,0.30),rgba(139,92,255,0.10)),var(--bg-surface);box-shadow:0 0 34px -8px rgba(139,92,255,0.75)}
+body.light .flow-core{background:linear-gradient(180deg,#E9E1FF,#F7F4FF);box-shadow:0 14px 34px -16px rgba(106,58,232,0.7)}
+.flow-old{border-style:dashed;background:transparent}
+body.light .flow-old{background:transparent}
+.flow-old strong{color:var(--fg-3)}
+.flow-side{border-style:dashed}
+.flow-link{position:relative;display:flex;align-items:center;justify-content:center;min-height:30px}
+.flow-link i{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;overflow:hidden;background:var(--wire)}
+.flow-link i::after{content:'';position:absolute;left:0;top:0;width:100%;height:60%;background:linear-gradient(transparent,var(--fg-1),transparent);opacity:0;animation:flowDown 2.6s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes flowDown{0%{opacity:1;transform:translateY(-100%)}70%,100%{opacity:1;transform:translateY(200%)}}
+.flow-link span{position:relative;z-index:1;margin:8px 0;padding:3px 10px;border-radius:999px;border:1px solid var(--border-hover);background:var(--bg-surface);font-family:var(--mono);font-size:11px;line-height:1.5;text-align:center;color:var(--fg-2)}
+body.light .flow-link span{background:#fff}
+.flow-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.flow-row-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.flow-fork,.flow-merge{position:relative}
+.flow-fork{padding-top:14px}
+.flow-merge{padding-bottom:14px}
+.flow-fork::before,.flow-merge::after{content:'';position:absolute;left:25%;right:25%;height:14px;border:2px solid var(--wire)}
+.flow-fork::before{top:0;border-bottom:none;border-radius:10px 10px 0 0}
+.flow-merge::after{bottom:0;border-top:none;border-radius:0 0 10px 10px}
+.flow-row-3.flow-merge::after{left:16.5%;right:16.5%}
+.flow-row .flow-node{display:flex;flex-direction:column;justify-content:center;padding:12px 8px}
+.flow-note{font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--fg-3);text-align:center;margin-bottom:10px}
+.flow-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:9px}
+.flow-chips span{font-family:var(--mono);font-size:11px;color:var(--fg-1);border:1px solid var(--border-hover);border-radius:999px;padding:4px 10px;white-space:nowrap}
+
+/* ── Other work, compact ── */
+.work-more-title{font-family:var(--display);font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:-0.03em;color:var(--fg-1);margin:clamp(56px,6vw,80px) 0 22px}
+.work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mini .work-label{margin-bottom:4px}
+.mini .work-contrib{margin-bottom:18px;padding-left:14px;border-left:3px solid var(--violet)}
+.mini .work-part{font-size:14px;color:var(--fg-1);line-height:1.6}
+
+/* ── Call to action ── */
+section#projects{padding:clamp(64px,7vw,96px) 0 clamp(48px,5vw,64px)}
+section#experience{padding-top:clamp(64px,7vw,104px)}
+section.cta-band{padding:0 0 clamp(56px,6vw,80px)}
+section.cta-band::before{display:none}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;padding:40px 44px;border-radius:26px;border:1px solid var(--border-hover);background:radial-gradient(70% 140% at 100% 50%,rgba(139,92,255,0.30),transparent 70%),var(--card-bg);box-shadow:var(--card-shadow)}
+.cta h2{font-family:var(--display);font-size:clamp(24px,3vw,38px);font-weight:700;letter-spacing:-0.03em;line-height:1.15;color:var(--fg-1);max-width:640px;text-wrap:balance}
+.cta p{font-size:15px;color:var(--fg-2);margin-top:8px}
+
+/* ── Background: education and languages on the same timeline ── */
+.tl-item>.exp-card,.tl-item>.tl-block{grid-column:2;grid-row:1;min-width:0}
+.tl-sub{font-family:var(--display);font-size:21px;font-weight:600;letter-spacing:-0.02em;color:var(--fg-1);margin:16px 0 14px;line-height:1.3}
+.edu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.edu-grid .edu-card{padding:18px 20px}
+.edu-grid .edu-type{margin-bottom:8px}
+.edu-grid .edu-title{font-size:15.5px;margin-bottom:4px}
+.edu-grid .edu-school{margin-bottom:6px}
+.tl-block .about-langs-row{margin:0;padding:0;border:none}
+.about-langs-title{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--fg-3)}
+.about-nationality{color:var(--fg-2);font-weight:500}
+
+/* ── Stack: compact rows, AI first ── */
+.bento-grid{display:flex;flex-direction:column;gap:10px}
+.bento-card{display:grid;grid-template-columns:40px 210px minmax(0,1fr);gap:0 18px;align-items:center;overflow:hidden;padding:16px 24px;border-radius:16px;background:radial-gradient(40% 140% at 0% 50%,color-mix(in srgb,var(--tint) 13%,transparent),transparent 70%),var(--card-bg)}
+body.light .bento-card{background:radial-gradient(40% 140% at 0% 50%,color-mix(in srgb,var(--tint) 16%,transparent),transparent 70%),var(--card-bg)}
+.bento-top{position:relative;z-index:1;display:flex}
+.bento-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--tint) 18%,transparent);border:1px solid color-mix(in srgb,var(--tint) 30%,transparent);color:var(--tint)}
+.bento-title{position:relative;z-index:1;font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-0.015em;color:var(--fg-1);line-height:1.3}
+.bento-desc{position:relative;z-index:1;font-size:14px;color:var(--fg-2);line-height:1.65}
 
 /* ── Single-column hero ── */
 @media (max-width:980px){
 #hero{min-height:0;padding:112px 0 40px}
 .hero-grid{grid-template-columns:minmax(0,1fr);gap:56px}
 .hero-name{font-size:clamp(56px,13vw,120px)}
-}
-@media (max-width:900px){
 }
 
 /* ── Nav collapses to the burger menu (French labels need the room) ── */
@@ -557,13 +620,6 @@ section{padding:72px 0}
 .hero-role{font-size:14px;margin-bottom:16px}
 .btn-filled{width:100%;justify-content:center}
 .holo-tilt{border-radius:16px}
-.hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-.stats-strip .container{padding:0}
-.stat{padding:22px var(--gutter)}
-.stat:nth-child(odd){border-left:none}
-.stat:last-child{border-right:none}
-.stat:nth-child(n+3){border-top:1px solid var(--border)}
-.about-langs-title{flex-basis:100%}
 .exp-header{grid-template-columns:1fr;gap:6px;position:relative;padding:18px 16px}
 .exp-header>div:first-child{padding-right:26px}
 .exp-date{text-align:left;white-space:normal}
@@ -588,6 +644,7 @@ section{padding:72px 0}
 .nav-logo span{display:none}
 }
 @media (max-width:360px){
+.flow-row-3 .flow-node strong{font-size:12.5px}
 nav{padding:0 8px 0 14px}
 .contact-info-card{padding:18px 10px}
 .contact-link{padding:13px 14px;gap:10px}
@@ -601,9 +658,6 @@ nav{padding:0 8px 0 14px}
 .holo-stage{padding-bottom:60px}
 }
 @media (max-width:900px){
-.about-blocks,.letter-quotes,.work-grid{grid-template-columns:minmax(0,1fr)}
-.letter-quotes{gap:26px}
-.bento-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .exp-theme{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:680px){
@@ -614,19 +668,13 @@ nav{padding:0 8px 0 14px}
 .hero-desc{font-size:14.5px;line-height:1.6;margin-bottom:16px}
 .hero-availability{margin-bottom:18px}
 .hero-avail-main{font-size:15px}
-.hero-avail-sub{font-size:12.5px}
+.hero-avail-sub{font-size:13px}
 .hero-actions{flex-direction:column;align-items:stretch;gap:10px}
 .hero-actions .btn-filled,.hero-cv-link{justify-content:center;padding-top:14px;padding-bottom:14px}
 .hero-quiet{justify-content:center;margin-top:4px}
 .holo-stage{padding:0 0 40px}
 .holo-float{animation-name:holoFloatSmall}
 .holo-floor{bottom:-44px}
-.about-blocks{gap:24px}
-.letter{padding:24px 20px}
-.work-card{padding:24px 18px 22px}
-.work-card .edu-title{font-size:21px}
-.work-contrib{padding:14px}
-.bento-grid{grid-template-columns:minmax(0,1fr);gap:14px}
 .tl-item{grid-template-columns:22px minmax(0,1fr)}
 .tl-item::before{width:11px;height:11px;margin-top:26px}
 .tl-item:hover::before,.tl-item:has(.exp-card.open)::before{box-shadow:0 0 0 4px rgba(139,92,255,0.18),0 0 16px 3px rgba(139,92,255,0.65)}
@@ -634,7 +682,40 @@ nav{padding:0 8px 0 14px}
 .exp-summary{font-size:13.5px;order:1;margin-top:4px}
 .exp-header>div:first-child{display:contents}
 .exp-company{padding-right:26px}
-#education .edu-card{grid-template-columns:minmax(0,1fr);grid-template-areas:"type" "title" "school" "dates";row-gap:6px;padding:20px 18px;justify-items:start}
+}
+
+@media (max-width:980px){
+.edu-card.case,.case:nth-child(even){grid-template-columns:minmax(0,1fr)}
+.case:nth-child(even) .case-text{grid-column:1;grid-row:1}
+.case:nth-child(even) .case-visual,.case-visual{grid-column:1;grid-row:2;border:none;border-top:1px solid var(--border)}
+.case-visual .flow{width:100%;max-width:520px;margin:0 auto}
+.work-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+.letter-quotes{grid-template-columns:minmax(0,1fr);gap:24px}
+.edu-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:680px){
+.hero-stats{grid-template-columns:minmax(0,1fr)}
+.stats-strip .container{padding:0}
+.stat,.stat:last-child{padding:18px 20px 20px;border-left:none;border-right:none}
+.stat+.stat{border-top:1px solid var(--border)}
+.stat-label{font-size:13.5px}
+.letter{padding:26px 20px 22px}
+.work-quote{padding-left:16px}
+.case-list{gap:18px}
+.case-text{padding:28px 18px 22px}
+.case-visual{display:none} /* phones: the text tells the story, diagram and product notes are skipped */
+.case-step{grid-template-columns:minmax(0,1fr);gap:6px}
+.case .work-desc{font-size:15px}
+.case-result{padding:16px}
+.flow-row-3{gap:6px}
+.flow-node strong{font-size:14.5px}
+.work-card.mini{padding:24px 18px 22px}
+.cta{padding:28px 20px}
+.cta .btn-filled{width:100%}
+.bento-card{grid-template-columns:40px minmax(0,1fr);gap:10px 14px;padding:16px}
+.bento-desc{grid-column:1/-1}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -659,11 +740,9 @@ html{scroll-behavior:auto}
   <a href="#" class="nav-logo"><strong>QL</strong><span> · lecler.dev</span></a>
   <div class="nav-right">
     <ul class="nav-links" id="navLinks">
-      <li><a href="#about"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg><span data-i18n="nav.link_about">about</span></a></li>
       <li><a href="#projects"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-i18n="nav.link_projects">projects</span></a></li>
       <li><a href="#experience"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span data-i18n="nav.link_work">experience</span></a></li>
       <li><a href="#stack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span data-i18n="nav.link_stack">stack</span></a></li>
-      <li><a href="#education"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 6 3 6 3s6-1 6-3v-5"/></svg><span data-i18n="nav.link_education">education</span></a></li>
       <div class="nav-mobile-social">
         <a href="https://github.com/quentinlecler" target="_blank" rel="noopener" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
         <a href="https://linkedin.com/in/qlecler" target="_blank" rel="noopener" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
@@ -732,39 +811,26 @@ html{scroll-behavior:auto}
 <section class="stats-strip">
   <div class="container">
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">9+</div><div data-i18n="stats.stat_label.1" class="stat-label">Years experience</div></div>
-      <div class="stat"><div class="stat-num">4</div><div data-i18n="stats.stat_label.2" class="stat-label">Companies</div></div>
-      <div class="stat"><div class="stat-num">3×</div><div data-i18n="stats.stat_label.3" class="stat-label">Sole developer</div></div>
-      <div class="stat"><div class="stat-num">v5→13</div><div data-i18n="stats.stat_label.4" class="stat-label">Laravel versions</div></div>
+      <div class="stat"><div class="stat-num">9+</div><div data-i18n="stats.stat_label.1" class="stat-label">years of experience</div></div>
+      <div class="stat"><div class="stat-num">200+</div><div data-i18n="stats.stat_label.2" class="stat-label">broker agencies served by CLIP</div></div>
+      <div class="stat"><div class="stat-num">5</div><div data-i18n="stats.stat_label.3" class="stat-label">banking APIs integrated into CLIP</div></div>
     </div>
   </div>
 </section>
 
-<section id="about">
+<section class="proof">
   <div class="container">
-    <div data-i18n="about.section_label.1" class="section-label reveal">00. about</div>
-    <p data-i18n="about.lead" class="about-lead-text reveal">Senior Full-Stack Developer building mission-critical platforms. Belgian and Luxembourg national.</p>
-    <div class="about-blocks">
-        <div class="about-block reveal" style="transition-delay:0.16s">
-          <h3 data-i18n="about.block_title.1">Healthcare &amp; finance SaaS</h3>
-          <p data-i18n="about.block_text.1">Platforms in Luxembourg with Laravel/PHP, Node.js and 5 years of C#/.NET.</p>
-        </div>
-        <div class="about-block reveal" style="transition-delay:0.22s">
-          <h3 data-i18n="about.block_title.2">Sole developer</h3>
-          <p data-i18n="about.block_text.2">Platforms built as sole developer, from architecture to deployment.</p>
-        </div>
-        <div class="about-block reveal" style="transition-delay:0.28s">
-          <h3 data-i18n="about.block_title.3">AI-native workflow since 2025</h3>
-          <p data-i18n="about.block_text.3">Daily agentic development with Claude Code, every change verified test-first.</p>
-        </div>
-    </div>
-    <div class="reveal">
-        <div class="about-langs-row">
-          <div data-i18n="about.langs_title" class="about-langs-title">Languages</div>
-          <div class="about-lang"><span data-i18n="about.lang_fr_name">French</span><span class="lang-level"><span class="lang-dot filled"></span><span class="lang-dot filled"></span><span class="lang-dot filled"></span><span class="lang-dot filled"></span><span class="lang-dot filled"></span></span><strong data-i18n="about.lang_fr_level">Native</strong></div>
-          <div class="about-lang"><span data-i18n="about.lang_en_name">English</span><span class="lang-level"><span class="lang-dot filled"></span><span class="lang-dot filled"></span><span class="lang-dot filled"></span><span class="lang-dot filled"></span><span class="lang-dot"></span></span><strong data-i18n="about.lang_en_level">Fluent · C1</strong></div>
-        </div>
-    </div>
+    <figure class="letter reveal">
+      <div data-i18n="letter.context" class="letter-context">Recommendation from Anysoft · for the work on CLIP and HYPOTOOLS, 2019 – 2024</div>
+      <div class="letter-quotes">
+        <blockquote class="work-quote"><p data-i18n="work.q1.text">"The efficiency of his work has greatly satisfied us for each of the applications he was able to develop."</p></blockquote>
+        <blockquote class="work-quote"><p data-i18n="work.q2.text">"… for the development of the web versions of our applications C.L.I.P (…) and HYPOTOOLS (…) as well as for the simulators and credit request forms of our brokers in Belgium and Luxembourg."</p></blockquote>
+      </div>
+      <div class="letter-foot">
+        <figcaption data-i18n="work.q1.source" class="work-quote-src">Anysoft S.A., letter of recommendation (translated from French) · full letter available on request</figcaption>
+        <a data-i18n="letter.link" class="letter-link" href="#case-clip">See the CLIP case study ↓</a>
+      </div>
+    </figure>
   </div>
 </section>
 
@@ -773,52 +839,182 @@ html{scroll-behavior:auto}
     <div data-i18n="work.section_label.1" class="section-label reveal">01. public work</div>
     <div data-i18n="work.section_title.1" class="section-title reveal" style="transition-delay:0.08s">Public work</div>
     <p data-i18n="work.intro.1" class="work-intro reveal" style="transition-delay:0.1s">Products and projects you can open in your browser. Code and data owned by employers are not shown.</p>
-    <figure class="letter reveal">
-      <div class="letter-quotes">
-        <blockquote class="work-quote"><p data-i18n="work.q1.text">"The efficiency of his work has greatly satisfied us for each of the applications he was able to develop."</p></blockquote>
-        <blockquote class="work-quote"><p data-i18n="work.q2.text">"… for the development of the web versions of our applications C.L.I.P (…) and HYPOTOOLS (…) as well as for the simulators and credit request forms of our brokers in Belgium and Luxembourg."</p></blockquote>
-      </div>
-      <figcaption data-i18n="work.q1.source" class="work-quote-src">Anysoft S.A., letter of recommendation (translated from French) · full letter available on request</figcaption>
-    </figure>
+    <div class="case-list">
+      <article class="edu-card work-card case reveal" id="case-clip">
+        <div class="case-text">
+          <div class="edu-type">Anysoft · 2019 — 2024</div>
+          <h3 class="edu-title">CLIP</h3>
+          <p data-i18n="work.c1.desc" class="work-desc">Consumer and mortgage credit software by Anysoft, multi-user and multi-agency.</p>
+          <div class="case-step">
+            <h4 data-i18n="case.c1.start_label" class="work-label">Starting point</h4>
+            <p data-i18n="case.c1.start" class="case-start">A legacy Windows desktop application.</p>
+          </div>
+          <div class="case-step">
+            <h4 data-i18n="case.c1.did_label" class="work-label">What I did</h4>
+            <ul class="work-part">
+              <li data-i18n="case.c1.did.1">Led its full migration to a web-based SaaS, solo</li>
+              <li data-i18n="case.c1.did.2">Integrated five banking APIs: Belfius, BNP Paribas Fortis, Cofidis, Elantis, DHB Bank</li>
+              <li data-i18n="case.c1.did.3">Built Node.js/Express and C# .NET Core API gateways, JWT-secured</li>
+            </ul>
+          </div>
+          <div class="case-result">
+            <h4 data-i18n="case.c1.result_label" class="work-label">Outcome</h4>
+            <p data-i18n="case.c1.result">A web SaaS serving 200+ broker agencies across the Benelux.</p>
+          </div>
+          <div class="exp-tags work-tags"><span class="exp-tag">React</span><span class="exp-tag">Redux</span><span class="exp-tag">TypeScript</span><span class="exp-tag">Node.js</span><span class="exp-tag">Express</span><span class="exp-tag">C#</span><span class="exp-tag">.NET Core</span><span class="exp-tag">.NET 6</span><span class="exp-tag">PHP</span><span class="exp-tag">MySQL</span><span class="exp-tag">Sybase</span></div>
+          <div class="work-links"><a href="https://anysoft.lu" target="_blank" rel="noopener">anysoft.lu ↗</a></div>
+        </div>
+        <div class="case-visual">
+          <div class="flow">
+            <div data-i18n="flow.c1.label" class="flow-title">How CLIP is wired</div>
+          <div class="flow-row flow-merge">
+          <div class="flow-node flow-old">
+            <strong data-i18n="flow.c1.before">Windows desktop application</strong>
+            <small data-i18n="flow.c1.migration">migrated, solo</small>
+          </div>
+          <div class="flow-node flow-side">
+            <strong data-i18n="flow.c1.forms">Loan-request forms (FR/NL)</strong>
+            <small data-i18n="flow.c1.forms_sub">for Belgian brokers, feeding CLIP</small>
+          </div>
+          </div>
+          <div class="flow-link"><i aria-hidden="true"></i></div>
+          <div class="flow-node flow-core">
+            <strong data-i18n="flow.c1.app">CLIP web SaaS</strong>
+            <small>React</small>
+          </div>
+          <div class="flow-link"><i aria-hidden="true"></i></div>
+          <div class="flow-node">
+            <strong data-i18n="flow.c1.gateways">API gateways</strong>
+            <small>Node.js/Express · C# .NET Core · JWT</small>
+          </div>
+          <div class="flow-link"><i aria-hidden="true"></i></div>
+          <div class="flow-node">
+            <strong data-i18n="flow.c1.banks">5 banking APIs</strong>
+            <div class="flow-chips"><span>Belfius</span><span>BNP Paribas Fortis</span><span>Cofidis</span><span>Elantis</span><span>DHB Bank</span></div>
+          </div>
+          </div>
+          <p data-i18n="case.c1.product" class="case-product">The product today (anysoft.lu): intake of requests from the broker’s website, ID card reader import, gateways to lenders, early repayment simulator, SMS, French and Dutch.</p>
+        </div>
+      </article>
+      <article class="edu-card work-card case reveal" id="case-simsy">
+        <div class="case-text">
+          <div class="edu-type">Référenceur · 2024 — 2025</div>
+          <h3 class="edu-title">Simsy</h3>
+          <p data-i18n="work.c5.desc" class="work-desc">Credit management software for credit companies in Belgium, France and Luxembourg.</p>
+          <div class="case-step">
+            <h4 data-i18n="case.c5.start_label" class="work-label">Starting point</h4>
+            <p data-i18n="case.c5.start" class="case-start">A white-label credit platform to build, starting from requirements analysis.</p>
+          </div>
+          <div class="case-step">
+            <h4 data-i18n="case.c5.did_label" class="work-label">What I did</h4>
+            <ul class="work-part">
+              <li data-i18n="case.c5.did.1">Designed and built the whole platform on my own, except the UI mockups</li>
+              <li data-i18n="case.c5.did.2">White-label engine: domain, email and branding per broker, simulators configurable without code</li>
+              <li data-i18n="case.c5.did.3">Submission to banking APIs and Zoho billing automation</li>
+            </ul>
+          </div>
+          <div class="case-result">
+            <h4 data-i18n="case.c5.result_label" class="work-label">Outcome</h4>
+            <p data-i18n="case.c5.result">Taken to production with full test coverage: Playwright E2E, feature and unit tests.</p>
+          </div>
+          <div class="exp-tags work-tags"><span class="exp-tag">PHP</span><span class="exp-tag">Laravel</span><span class="exp-tag">PostgreSQL</span><span class="exp-tag">React</span><span class="exp-tag">Vue.js</span><span class="exp-tag">TypeScript</span><span class="exp-tag">Zoho API</span></div>
+          <div class="work-links"><a href="https://simsy.lu" target="_blank" rel="noopener">simsy.lu ↗</a></div>
+        </div>
+        <div class="case-visual">
+          <div class="flow">
+            <div data-i18n="flow.c5.label" class="flow-title">How Simsy serves each broker</div>
+          <div data-i18n="flow.c5.per_broker" class="flow-note">own domain, email, branding, simulators</div>
+          <div class="flow-row flow-row-3 flow-merge">
+          <div class="flow-node">
+            <strong data-i18n="flow.c5.broker_a">Broker A</strong>
+          </div>
+          <div class="flow-node">
+            <strong data-i18n="flow.c5.broker_b">Broker B</strong>
+          </div>
+          <div class="flow-node">
+            <strong data-i18n="flow.c5.broker_c">Broker C</strong>
+          </div>
+          </div>
+          <div class="flow-link"><i aria-hidden="true"></i></div>
+          <div class="flow-node flow-core">
+            <strong data-i18n="flow.c5.engine">White-label engine</strong>
+            <small>Laravel · PostgreSQL</small>
+          </div>
+          <div class="flow-link"><i aria-hidden="true"></i></div>
+          <div class="flow-row flow-fork">
+          <div class="flow-node">
+            <strong data-i18n="flow.c5.banks">Banking APIs</strong>
+          </div>
+          <div class="flow-node">
+            <strong data-i18n="flow.c5.billing">Zoho billing</strong>
+          </div>
+          </div>
+          </div>
+          <p data-i18n="case.c5.product" class="case-product">The product today (simsy.lu): simulator on desktop and mobile, request and contact management, broker colours and logo, embeddable in an existing site, GDPR compliant, hosted in Europe.</p>
+        </div>
+      </article>
+      <article class="edu-card work-card case reveal" id="case-doctipro">
+        <div class="case-text">
+          <div class="edu-type">Doctipro · 2025 — 2026</div>
+          <h3 class="edu-title">Doctipro</h3>
+          <p data-i18n="work.c4.desc" class="work-desc">Online medical appointment booking for patients in Luxembourg (around 200 practitioners listed), with practice-management software for ophthalmologists.</p>
+          <div class="case-step">
+            <h4 data-i18n="case.c4.start_label" class="work-label">Starting point</h4>
+            <p data-i18n="case.c4.start" class="case-start">An inherited Laravel 8 codebase behind the booking platform.</p>
+          </div>
+          <div class="case-step">
+            <h4 data-i18n="case.c4.did_label" class="work-label">What I did</h4>
+            <ul class="work-part">
+              <li data-i18n="case.c4.did.1">Built the ophthalmology and waiting-room modules, patient registration and the client area</li>
+              <li data-i18n="case.c4.did.2">Connected Nidek ophthalmic devices through a Node.js server</li>
+              <li data-i18n="case.c4.did.3">Migrated Laravel 8 to 12, cleaned up controllers, fixed bugs, set up CI/CD, tested the interface with Playwright</li>
+              <li data-i18n="case.c4.did.4">Patched critical vulnerabilities (RCE, IDOR, XSS)</li>
+              <li data-i18n="case.c4.did.5">Mandatory AI code-review gate on every staging and production merge</li>
+            </ul>
+          </div>
+          <div class="case-result">
+            <h4 data-i18n="case.c4.result_label" class="work-label">Outcome</h4>
+            <p data-i18n="case.c4.result">eCIT labellisation obtained; PID V2 + MHV2 eConnector implementation led end-to-end.</p>
+          </div>
+          <div class="exp-tags work-tags"><span class="exp-tag">PHP</span><span class="exp-tag">Laravel</span><span class="exp-tag">MariaDB</span><span class="exp-tag">Node.js</span><span class="exp-tag">CNS PID V2</span><span class="exp-tag">Playwright</span><span class="exp-tag">GitHub Actions</span></div>
+          <div class="work-links"><a href="https://doctipro.lu" target="_blank" rel="noopener">doctipro.lu ↗</a><a href="https://logiciel-ophtalmologie.lu" target="_blank" rel="noopener">logiciel-ophtalmologie.lu ↗</a></div>
+        </div>
+        <div class="case-visual">
+          <div class="flow">
+            <div data-i18n="flow.c4.label" class="flow-title">How the ophthalmology SaaS is connected</div>
+          <div class="flow-node">
+            <strong data-i18n="flow.c4.devices">Nidek devices</strong>
+            <small>RT-5100 · TonoRef II</small>
+          </div>
+          <div class="flow-link"><i aria-hidden="true"></i><span data-i18n="flow.c4.serial">serial protocol · SMB/CIFS photos</span></div>
+          <div class="flow-node">
+            <strong data-i18n="flow.c4.server">Node.js server</strong>
+            <small>Socket.IO</small>
+          </div>
+          <div class="flow-link"><i aria-hidden="true"></i></div>
+          <div class="flow-node flow-core">
+            <strong data-i18n="flow.c4.app">Laravel SaaS</strong>
+            <small data-i18n="flow.c4.app_sub">ophthalmology module</small>
+          </div>
+          <div class="flow-link"><i aria-hidden="true"></i></div>
+          <div class="flow-row flow-fork">
+          <div class="flow-node">
+            <strong data-i18n="flow.c4.health">National health system</strong>
+            <small>CNS PID V2 · CNS eCIT · LuxTrust</small>
+          </div>
+          <div class="flow-node flow-side">
+            <strong data-i18n="flow.c4.lab">Bionext laboratory</strong>
+            <small data-i18n="flow.c4.lab_sub">lab results and PDF reports, OAuth2</small>
+          </div>
+          </div>
+          </div>
+          <p data-i18n="case.c4.product" class="case-product">The product today (doctipro.lu): search by name, specialty or town, real-time slots, email and SMS reminders, five interface languages. Ophthalmology software: machine connection, automatic data capture, document generation, automated CNS billing, PID v2.</p>
+        </div>
+      </article>
+    </div>
+    <h3 data-i18n="work.more_title" class="work-more-title reveal">Also built</h3>
     <div class="work-grid">
-      <div class="edu-card work-card reveal" style="transition-delay:0.12s">
-        <div class="edu-type">Doctipro · 2025 — 2026</div>
-        <div class="edu-title">Doctipro</div>
-        <p data-i18n="work.c4.desc" class="work-desc">Online medical appointment booking for patients in Luxembourg (around 200 practitioners listed), with practice-management software for ophthalmologists.</p>
-        <details class="work-more">
-          <summary data-i18n="work.c4.more_label">More about the ophthalmology software</summary>
-          <p data-i18n="work.c4.more">Machine connection, automatic data capture, document generation and automated CNS billing, PID v2 compliant.</p>
-        </details>
-        <div class="work-contrib">
-          <div data-i18n="work.c4.label" class="work-label">My contribution</div>
-          <p data-i18n="work.c4.part" class="work-part">I developed the ophthalmology module (including the connection of Nidek devices), the waiting-room module, patient registration and the client area on the existing codebase, fixed bugs, cleaned up controllers and worked on defensive security. I also set up the CI/CD pipeline and tested the interface in a real browser with Playwright.</p>
-        </div>
-        <div class="exp-tags work-tags"><span class="exp-tag">PHP</span><span class="exp-tag">Laravel</span><span class="exp-tag">MariaDB</span><span class="exp-tag">Node.js</span><span class="exp-tag">CNS PID V2</span><span class="exp-tag">Playwright</span><span class="exp-tag">GitHub Actions</span></div>
-        <div class="work-links"><a href="https://doctipro.lu" target="_blank" rel="noopener">doctipro.lu ↗</a><a href="https://logiciel-ophtalmologie.lu" target="_blank" rel="noopener">logiciel-ophtalmologie.lu ↗</a></div>
-      </div>
-      <div class="edu-card work-card reveal" style="transition-delay:0.16s">
-        <div class="edu-type">Référenceur · 2024 — 2025</div>
-        <div class="edu-title">Simsy</div>
-        <p data-i18n="work.c5.desc" class="work-desc">Credit management software for credit companies in Belgium, France and Luxembourg: simulators, application forms and loan requests.</p>
-        <div class="work-contrib">
-          <div data-i18n="work.c5.label" class="work-label">My contribution</div>
-          <p data-i18n="work.c5.part" class="work-part">I designed and built the whole platform on my own, except the UI mockups: architecture, back end, front end, white-label engine (domain, email and branding per broker, simulators configurable without code), submission to banking APIs, Zoho billing automation and the test suite.</p>
-        </div>
-        <div class="exp-tags work-tags"><span class="exp-tag">PHP</span><span class="exp-tag">Laravel</span><span class="exp-tag">PostgreSQL</span><span class="exp-tag">React</span><span class="exp-tag">Vue.js</span><span class="exp-tag">TypeScript</span><span class="exp-tag">Zoho API</span></div>
-        <div class="work-links"><a href="https://simsy.lu" target="_blank" rel="noopener">simsy.lu ↗</a></div>
-      </div>
-      <div class="edu-card work-card reveal" style="transition-delay:0.2s">
-        <div class="edu-type">Anysoft · 2019 — 2024</div>
-        <div class="edu-title">CLIP</div>
-        <p data-i18n="work.c1.desc" class="work-desc">Consumer credit management software by Anysoft, multi-user and multi-agency, serving 200+ broker agencies across the Benelux.</p>
-        <div class="work-contrib">
-          <div data-i18n="work.c1.label" class="work-label">My contribution</div>
-          <p data-i18n="work.c1.part" class="work-part">I led its full migration from a legacy Windows desktop application to a web-based SaaS, solo, and integrated five banking APIs (Belfius, BNP Paribas Fortis, Cofidis, Elantis, DHB Bank).</p>
-        </div>
-        <div class="exp-tags work-tags"><span class="exp-tag">React</span><span class="exp-tag">Redux</span><span class="exp-tag">TypeScript</span><span class="exp-tag">Node.js</span><span class="exp-tag">Express</span><span class="exp-tag">C#</span><span class="exp-tag">.NET Core</span><span class="exp-tag">.NET 6</span><span class="exp-tag">PHP</span><span class="exp-tag">MySQL</span><span class="exp-tag">Sybase</span></div>
-        <div class="work-links"><a href="https://anysoft.lu" target="_blank" rel="noopener">anysoft.lu ↗</a></div>
-      </div>
-      <div class="edu-card work-card reveal" style="transition-delay:0.24s">
+      <div class="edu-card work-card mini reveal" style="transition-delay:0.24s">
         <div class="edu-type">Anysoft · 2019 — 2024</div>
         <div data-i18n="work.c2.title" class="edu-title">HYPOTOOLS — credit simulators</div>
         <p data-i18n="work.c2.desc" class="work-desc">Web application for mortgage credit management: fee calculators, rate simulator with APR, document management.</p>
@@ -830,7 +1026,7 @@ html{scroll-behavior:auto}
         <div class="work-links"><a href="https://anysoft.lu" target="_blank" rel="noopener">anysoft.lu ↗</a></div>
         <div class="work-seen"><span data-i18n="work.c2.seen">Seen on:</span> <a href="https://www.leemanskredieten.be/lenen/tariefplannen/reno-plan-leemans/" target="_blank" rel="noopener">leemanskredieten.be</a> · <a href="https://clicredit.be/" target="_blank" rel="noopener">clicredit.be</a> · <a href="https://wallfin.be/" target="_blank" rel="noopener">wallfin.be</a> · <a href="https://www.euro-finances.be/fr/" target="_blank" rel="noopener">euro-finances.be</a></div>
       </div>
-      <div class="edu-card work-card reveal" style="transition-delay:0.28s">
+      <div class="edu-card work-card mini reveal" style="transition-delay:0.28s">
         <div class="edu-type">E.S.I. Informatique · 2017 — 2019</div>
         <div data-i18n="work.c6.title" class="edu-title">Brunswick Marine — lunch app</div>
         <p data-i18n="work.c6.desc" class="work-desc">Web app to choose and book your midday meal, with order and delivery management.</p>
@@ -841,7 +1037,7 @@ html{scroll-behavior:auto}
         <div class="exp-tags work-tags"><span class="exp-tag">React</span><span class="exp-tag">Node.js</span><span class="exp-tag">TypeScript</span><span class="exp-tag">Material UI</span></div>
         <div class="work-links"><a href="https://lunch.brunswick-marine.com/" target="_blank" rel="noopener">lunch.brunswick-marine.com ↗</a></div>
       </div>
-      <div class="edu-card work-card reveal" style="transition-delay:0.32s">
+      <div class="edu-card work-card mini reveal" style="transition-delay:0.32s">
         <div data-i18n="work.c3.type" class="edu-type">Personal project</div>
         <div data-i18n="work.c3.title" class="edu-title">lecler.dev — this site</div>
         <p data-i18n="work.c3.desc" class="work-desc">Bilingual (EN/FR) portfolio, hand-written HTML, CSS and JavaScript, no framework.</p>
@@ -856,10 +1052,22 @@ html{scroll-behavior:auto}
   </div>
 </section>
 
+<section class="cta-band">
+  <div class="container">
+    <div class="cta reveal">
+      <div>
+        <h2 data-i18n="cta.title">A platform to build, or a legacy one to modernise?</h2>
+        <p data-i18n="cta.sub">Available immediately, full-time or freelance.</p>
+      </div>
+      <a data-i18n="cta.button" class="btn-filled" href="#contact">Contact me →</a>
+    </div>
+  </div>
+</section>
+
 <section id="experience">
   <div class="container">
-    <div data-i18n="experience.section_label.1" class="section-label reveal">02. professional experience</div>
-    <div data-i18n="experience.section_title.1" class="section-title reveal" style="transition-delay:0.08s">Experience</div>
+    <div data-i18n="experience.section_label.1" class="section-label reveal">02. experience &amp; education</div>
+    <div data-i18n="experience.section_title.1" class="section-title reveal" style="transition-delay:0.08s">Background</div>
     <div class="exp-list">
       <div class="spine" aria-hidden="true"><i></i></div>
 
@@ -987,6 +1195,43 @@ html{scroll-behavior:auto}
       </div>
       </div>
 
+      <div class="tl-item" id="education">
+        <div class="tl-block">
+          <h3 data-i18n="education.section_title.1" class="tl-sub">Education</h3>
+          <div class="edu-grid">
+      <div class="edu-card reveal" style="transition-delay:0.12s">
+        <div data-i18n="education.edu_type.1" class="edu-type">Education</div>
+        <div data-i18n="education.edu_title.1" class="edu-title">Computer Science — Business Applications</div>
+        <div class="edu-school">IPEPS Verviers</div>
+        <div class="edu-dates">2016 — 2018</div>
+      </div>
+      <div class="edu-card reveal" style="transition-delay:0.20s">
+        <div data-i18n="education.edu_type.2" class="edu-type">Certification</div>
+        <div data-i18n="education.edu_title.2" class="edu-title">CCNA — Cisco Certified Network Associate</div>
+        <div class="edu-school">Cisco Networking Academy</div>
+        <div class="edu-dates">2016 — 2017</div>
+      </div>
+      <div class="edu-card reveal" style="transition-delay:0.28s">
+        <div data-i18n="education.edu_type.3" class="edu-type">Training</div>
+        <div data-i18n="education.edu_title.3" class="edu-title">CyberOps Associate</div>
+        <div class="edu-school">Cisco Networking Academy</div>
+        <div class="edu-dates">2017 — 2018</div>
+      </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-block">
+          <h3 data-i18n="about.langs_title" class="tl-sub">Languages</h3>
+          <div class="about-langs-row">
+          <div class="about-lang"><span data-i18n="about.lang_fr_name">French</span><span class="lang-level"><span class="lang-dot filled"></span><span class="lang-dot filled"></span><span class="lang-dot filled"></span><span class="lang-dot filled"></span><span class="lang-dot filled"></span></span><strong data-i18n="about.lang_fr_level">Native</strong></div>
+          <div class="about-lang"><span data-i18n="about.lang_en_name">English</span><span class="lang-level"><span class="lang-dot filled"></span><span class="lang-dot filled"></span><span class="lang-dot filled"></span><span class="lang-dot filled"></span><span class="lang-dot"></span></span><strong data-i18n="about.lang_en_level">Fluent · C1</strong></div>
+          <div data-i18n="profile.nationality" class="about-lang about-nationality">Belgian and Luxembourg national</div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -1031,36 +1276,9 @@ html{scroll-behavior:auto}
   </div>
 </section>
 
-<section id="education">
-  <div class="container">
-    <div data-i18n="education.section_label.1" class="section-label reveal">04. education &amp; certifications</div>
-    <div data-i18n="education.section_title.1" class="section-title reveal" style="transition-delay:0.08s">Education</div>
-    <div class="edu-grid">
-      <div class="edu-card reveal" style="transition-delay:0.12s">
-        <div data-i18n="education.edu_type.1" class="edu-type">Education</div>
-        <div data-i18n="education.edu_title.1" class="edu-title">Computer Science — Business Applications</div>
-        <div class="edu-school">IPEPS Verviers</div>
-        <div class="edu-dates">2016 — 2018</div>
-      </div>
-      <div class="edu-card reveal" style="transition-delay:0.20s">
-        <div data-i18n="education.edu_type.2" class="edu-type">Certification</div>
-        <div data-i18n="education.edu_title.2" class="edu-title">CCNA — Cisco Certified Network Associate</div>
-        <div class="edu-school">Cisco Networking Academy</div>
-        <div class="edu-dates">2016 — 2017</div>
-      </div>
-      <div class="edu-card reveal" style="transition-delay:0.28s">
-        <div data-i18n="education.edu_type.3" class="edu-type">Training</div>
-        <div data-i18n="education.edu_title.3" class="edu-title">CyberOps Associate</div>
-        <div class="edu-school">Cisco Networking Academy</div>
-        <div class="edu-dates">2017 — 2018</div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="contact">
   <div class="container">
-    <div data-i18n="contact.section_label.1" class="section-label reveal">05. contact</div>
+    <div data-i18n="contact.section_label.1" class="section-label reveal">04. contact</div>
     <div data-i18n="contact.section_title.1" class="section-title reveal" style="transition-delay:0.06s">Let's work together</div>
     <div class="contact-grid">
       <form class="contact-form reveal" id="contactForm" style="transition-delay:0.1s" action="https://formspree.io/f/xzepvzzq" method="POST">
@@ -1322,7 +1540,7 @@ if(!REDUCED_MOTION && FINE_POINTER){
 /* ── Looping animations pause while their block is off screen ── */
 if('IntersectionObserver' in window){
   const pauseObs=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('is-offscreen',!e.isIntersecting)));
-  document.querySelectorAll('.holo-stage,.bento-grid,.exp-list,.horizon').forEach(el=>pauseObs.observe(el));
+  document.querySelectorAll('.holo-stage,.bento-grid,.exp-list,.horizon,.flow').forEach(el=>pauseObs.observe(el));
 }
 </script>
 </body>
